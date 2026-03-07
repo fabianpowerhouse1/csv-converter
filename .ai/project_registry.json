@@ -1,0 +1,20 @@
+{
+  "current_phase": "PENDING_PEER_REVIEW",
+  "project_name": "csv-converter",
+  "jobs_to_be_done": [
+    "I want to convert very large CSV files (500MB+) with various delimiters into JSON format locally, using a tool that is smart enough to handle defaults but flexible enough for expert parameters, so I can process data without relying on a server or hitting memory limits."
+  ],
+  "constraints": [
+    "Must run locally (CLI).",
+    "Must handle files >= 500MB (streaming or buffered processing to avoid memory overflow).",
+    "Output must be in JSON format.",
+    "Support for configurable CSV separators/delimiters.",
+    "Smart defaults for ease of use, with parameter overrides for critical variables."
+  ],
+  "assumptions": [
+    "The user is comfortable interacting with a Command Line Interface (CLI).",
+    "The primary output structure is an array of objects, but NDJSON (Newline Delimited JSON) might be preferred for massive files to avoid memory pressure on the consuming side.",
+    "Smart defaults include common delimiter detection (comma, semicolon, tab).",
+    "No graphical user interface (GUI) is required for the initial version."
+  ]
+}
