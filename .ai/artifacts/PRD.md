@@ -20,6 +20,15 @@ Data analysts, developers, and researchers who regularly work with large CSV dat
 -   First row of CSV contains headers.
 
 ## User Flows
+
+## Edge Cases & Mitigations
+| Edge Case | Product/UX Mitigation |
+| :--- | :--- |
+| **Insufficient Disk Space** | **Pre-check:** Estimate output size before starting; provide a warning if the destination drive has less than 3x the source file size in free space. |
+| **Malformed CSV Rows** | **Strict Mode:** User can choose between `--skip-errors` (logs the bad row and continues) or the default (abort with a clear error showing the line number). |
+| **Character Encoding Issues** | **Auto-detection:** Attempt to detect common encodings; allow the user to manually specify `--encoding` if auto-detection fails. |
+| **Memory Overflow on Massive JSON** | **Format Default:** Encourage NDJSON for files over a certain threshold (e.g., 250MB) via a CLI recommendation during execution. |
+| **Quoted Delimiters/Newlines** | **Robust Parser:** Use a battle-tested CSV streaming parser that correctly handles RFC 4180 escapes. |
 ### 1. Basic Conversion
 -   User executes: `csv-json input.csv`
 -   System detects delimiter, streams input, and writes `input.json`.
