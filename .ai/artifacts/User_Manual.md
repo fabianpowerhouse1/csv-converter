@@ -1,32 +1,34 @@
-# CSV Converter User Manual
+# User Manual: CSV to JSON Converter CLI
 
 ## Overview
-The CSV Converter is a high-performance CLI tool designed to transform large CSV datasets into JSON format while maintaining a low memory footprint.
+A lightweight, high-performance CLI tool designed to convert large CSV files into JSON or NDJSON formats with minimal memory footprint.
 
 ## Installation
-(Instructions based on the final distribution format, e.g., `npm install -g csv-json`)
+(Refer to the installation script or package manager documentation for your specific environment.)
 
-## Basic Usage
-To convert a file with default settings:
+## Usage
+
+### Simple Conversion
+To convert a CSV file with default settings (auto-detect delimiter):
 ```bash
-csv-json data.csv
+csv-json mydata.csv
 ```
-This will generate `data.json` in the current directory.
+This will create a `mydata.json` file in the same directory.
 
-## Advanced Options
-- **-o, --output [path]**: Specify a custom output filename or path.
-- **-d, --delimiter [char]**: Force a specific delimiter (e.g., `;`, `|`, `	`).
-- **--ndjson**: Output Newline Delimited JSON instead of a standard JSON array (recommended for very large files).
-- **--encoding [type]**: Specify input file encoding (default: utf-8).
-- **--strict**: Terminate processing if a malformed row is encountered.
-
-## Examples
-**Convert a pipe-delimited file to NDJSON:**
+### Specify Delimiter
+If the auto-detection fails or you want to be explicit:
 ```bash
-csv-json data.csv -d "|" --ndjson
+csv-json mydata.txt --delimiter ';'
 ```
 
-**Convert and specify output name:**
+### Output Formats
+The tool supports standard JSON (array of objects) and Newline Delimited JSON (NDJSON).
 ```bash
-csv-json source.csv -o converted_data.json
+csv-json data.csv --format ndjson --output data.ndjson
 ```
+
+## Commands & Options
+-   `--delimiter, -d`: Specify the character used to separate values (e.g., ',', ';', '\t').
+-   `--format, -f`: Output format (`json` or `ndjson`). Default: `json`.
+-   `--output, -o`: Specify the output filename.
+-   `--verbose, -v`: Enable detailed logging for debugging.

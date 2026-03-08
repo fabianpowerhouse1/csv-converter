@@ -1,31 +1,32 @@
-# Implementation Plan: CSV Converter
+# Implementation Plan: CSV to JSON Converter CLI
 
-This plan follows a strict vertical slicing approach to ensure early value delivery and testability.
+## Strategy: Strict Vertical Slicing
+This plan focuses on delivering functional value in incremental slices, ensuring each slice is a working, testable unit.
 
-## [SLICE-001]: CLI Core & File Streaming
-- **Objective:** Establish the CLI entry point and implement the streaming reader for large files.
-- **Tasks:**
-  - Initialize project and CLI argument parser.
-  - Implement a buffered file reader that doesn't load the entire file into memory.
-  - Verify that a 500MB+ file can be read without a memory spike.
+### Slice 1: Core Stream Pipeline [FEAT-001]
+-   **Goal:** Establish the foundation for streaming data from file to file.
+-   **Tasks:**
+    -   Set up project boilerplate (CLI framework, streaming utilities).
+    -   Implement a basic file-to-file stream that reads an input file and writes to an output file without transformation.
+-   **Verification:** Confirm that a large file can be "copied" through the stream without memory spikes.
 
-## [SLICE-002]: Delimiter Detection & Parsing Logic
-- **Objective:** Correctlly parse CSV rows into raw data structures.
-- **Tasks:**
-  - Implement auto-detection for common delimiters (,, ;, 	).
-  - Create the row-to-object transformation logic based on headers.
-  - Add support for custom delimiter overrides via CLI flags.
+### Slice 2: Basic CSV Parser & JSON Formatter [FEAT-002]
+-   **Goal:** Add the ability to parse a comma-separated stream and output valid JSON.
+-   **Tasks:**
+    -   Implement a streaming CSV parser that handles the comma delimiter.
+    -   Implement a JSON formatter that wraps row objects into an array.
+-   **Verification:** Convert a standard 100MB CSV to a JSON array.
 
-## [SLICE-003]: JSON Output Generation
-- **Objective:** Serialize parsed data into valid JSON or NDJSON.
-- **Tasks:**
-  - Implement a streaming JSON writer (opening bracket, objects, closing bracket).
-  - Implement the NDJSON output option.
-  - Ensure the output file is written incrementally to disk.
+### Slice 3: Configurable Delimiters & Auto-Detection [FEAT-003]
+-   **Goal:** Support multiple delimiters and intelligent default detection.
+-   **Tasks:**
+    -   Add CLI flags for manual delimiter selection.
+    -   Implement a "sniffer" logic to guess the delimiter from the first few lines of the file.
+-   **Verification:** Successfully convert files using ';', '\t', and ',' without manual flags.
 
-## [SLICE-004]: Error Handling & Validation
-- **Objective:** Handle edge cases like malformed rows and encoding.
-- **Tasks:**
-  - Add "Strict" vs "Permissive" modes for handling row length mismatches.
-  - Implement character encoding detection/configuration.
-  - Provide a progress indicator and final execution summary.
+### Slice 4: NDJSON Support & Large File Optimization [FEAT-004]
+-   **Goal:** Enhance scalability for extremely large files using NDJSON.
+-   **Tasks:**
+    -   Add support for the NDJSON format output.
+    -   Optimize the buffer sizes for the stream pipeline.
+-   **Verification:** Convert a 1GB CSV file to NDJSON and verify structure.
